@@ -1,18 +1,12 @@
 package me.andandsf.advancedfurnace;
 
-import java.util.function.Function;
 import java.util.function.Supplier;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -22,6 +16,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.apache.logging.log4j.LogManager;
@@ -49,7 +44,7 @@ public class AdvancedFurnace  {
 					ADVANCED_FURNACE_BLOCK.get()
 			)
 	);
-	public static final Supplier<MenuType<AdvancedFurnaceScreenHandler>> ADVANCED_FURNACE_SCREEN_HANDLER = MENUTYPE_TYPES.register("advanced_furnace", () -> new MenuType<>(AdvancedFurnaceScreenHandler::new, FeatureFlags.VANILLA_SET));
+	public static final DeferredHolder<MenuType<?>, MenuType<AdvancedFurnaceScreenHandler>> ADVANCED_FURNACE_SCREEN_HANDLER = MENUTYPE_TYPES.register("advanced_furnace", () -> new MenuType<>(AdvancedFurnaceScreenHandler::new, FeatureFlags.VANILLA_SET));
 
 
 

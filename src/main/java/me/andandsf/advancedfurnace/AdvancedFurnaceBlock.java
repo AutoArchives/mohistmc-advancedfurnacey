@@ -1,6 +1,5 @@
 package me.andandsf.advancedfurnace;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -25,13 +24,6 @@ public class AdvancedFurnaceBlock extends AbstractAdvancedFurnaceBlock {
     public AdvancedFurnaceBlock(Properties settings) {
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
-    }
-
-    public static final MapCodec<AdvancedFurnaceBlock> CODEC = simpleCodec(AdvancedFurnaceBlock::new);
-
-    @Override
-    public MapCodec<AdvancedFurnaceBlock> codec() {
-        return CODEC;
     }
 
     @Override

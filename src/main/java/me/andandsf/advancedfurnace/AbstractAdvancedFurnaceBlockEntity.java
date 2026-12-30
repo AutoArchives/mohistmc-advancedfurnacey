@@ -9,7 +9,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -36,10 +37,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -220,7 +221,7 @@ public abstract class AbstractAdvancedFurnaceBlockEntity extends BaseContainerBl
                 int maxStackSize = advancedFurnaceBlockEntity.getMaxStackSize();
 
                 if (!advancedFurnaceBlockEntity.isLit() && canBurn(recipeHolder, singleRecipeInput, advancedFurnaceBlockEntity.items, maxStackSize, slotIndex)) {
-                    advancedFurnaceBlockEntity.litTimeRemaining = advancedFurnaceBlockEntity.getBurnDuration(serverLevel.fuelValues(), fuelStack);
+                    advancedFurnaceBlockEntity.litTimeRemaining = advancedFurnaceBlockEntity.getBurnDuration(serverLevel, fuelStack);
                     advancedFurnaceBlockEntity.litTotalTime = advancedFurnaceBlockEntity.litTimeRemaining;
 
                     if (advancedFurnaceBlockEntity.isLit()) {
@@ -259,7 +260,7 @@ public abstract class AbstractAdvancedFurnaceBlockEntity extends BaseContainerBl
         if (!advancedFurnaceBlockEntity.isLit() && !anyWorking) {
             for (int i = 0; i < 4; i++) {
                 if (advancedFurnaceBlockEntity.cookingTimers[i] > 0) {
-                    advancedFurnaceBlockEntity.cookingTimers[i] = Mth.clamp(
+                    advancedFurnaceBlockEntity.cookingTimers[i] = Math.clamp(
                             advancedFurnaceBlockEntity.cookingTimers[i] - BURN_COOL_SPEED,
                             0,
                             advancedFurnaceBlockEntity.cookingTotalTimes[i]
@@ -352,8 +353,8 @@ public abstract class AbstractAdvancedFurnaceBlockEntity extends BaseContainerBl
         }
     }
 
-    protected int getBurnDuration(FuelValues fuelValues, ItemStack itemStack) {
-        return fuelValues.burnDuration(itemStack);
+    protected int getBurnDuration(ServerLevel level, ItemStack itemStack) {
+        return ResolvableInt.getFromItem(itemStack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, this.getLootContext(level, itemStack), 0);
     }
 
     private static int getTotalCookTime(ServerLevel serverLevel, AbstractAdvancedFurnaceBlockEntity advancedFurnaceBlockEntity, int slotIndex) {
@@ -436,7 +437,7 @@ public abstract class AbstractAdvancedFurnaceBlockEntity extends BaseContainerBl
         }
         else if (slot == SLOT_FUEL) {
             ItemStack fuelStack = this.items.get(SLOT_FUEL);
-            return itemStack.getBurnTime(this.recipeType, this.level.fuelValues()) > 0 ||
+            return itemStack.has(DataComponents.COOKING_FUEL) ||
                     (itemStack.is(Items.BUCKET) && !fuelStack.is(Items.BUCKET));
         }
         else {

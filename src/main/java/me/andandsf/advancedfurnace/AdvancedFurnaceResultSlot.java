@@ -15,7 +15,7 @@ public class AdvancedFurnaceResultSlot extends Slot {
     private int removeCount;
 
     public AdvancedFurnaceResultSlot(Player player, Container container, int i, int j, int k) {
-        super(container, i, j, k);
+        super(container, i, j, k, Slot.Section.RESULT);
         this.player = player;
     }
 

@@ -1,6 +1,5 @@
 package me.andandsf.advancedfurnace;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -34,10 +33,6 @@ public abstract class AbstractAdvancedFurnaceBlock extends BaseEntityBlock {
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
-
-    @Override
-    protected abstract MapCodec<? extends AbstractAdvancedFurnaceBlock> codec();
-
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {

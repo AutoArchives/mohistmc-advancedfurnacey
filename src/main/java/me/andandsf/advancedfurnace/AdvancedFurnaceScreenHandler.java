@@ -1,6 +1,7 @@
 package me.andandsf.advancedfurnace;
 
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -29,10 +30,10 @@ public class AdvancedFurnaceScreenHandler extends AbstractContainerMenu {
         this.addDataSlots(propertyDelegate);
         int m,l;
 
-        this.addSlot(new Slot(inventory, 0, 12, 22){
+        this.addSlot(new Slot(inventory, 0, 12, 22, Slot.Section.FUEL){
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return playerInventory.player.level().fuelValues().isFuel(stack) || stack.getItem() == Items.BUCKET;
+                return stack.has(DataComponents.COOKING_FUEL) || stack.getItem() == Items.BUCKET;
             }
             @Override
             public int getMaxStackSize(ItemStack stack) {
@@ -44,17 +45,17 @@ public class AdvancedFurnaceScreenHandler extends AbstractContainerMenu {
             int inputSlot = 1 + i * 2;
             int outputSlot = 2 + i * 2;
 
-            this.addSlot(new Slot(inventory, inputSlot, 46 + 27 * i, 8));
+            this.addSlot(new Slot(inventory, inputSlot, 46 + 27 * i, 8, Slot.Section.INPUT));
             this.addSlot(new AdvancedFurnaceResultSlot(playerInventory.player, inventory, outputSlot, 46 + 27 * i, 52));
         }
 
         for (m = 0; m < 3; ++m) {
             for (l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18));
+                this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18, Slot.Section.INVENTORY));
             }
         }
         for (m = 0; m < 9; ++m) {
-            this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142));
+            this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142, Slot.Section.HOTBAR));
         }
     }
 
